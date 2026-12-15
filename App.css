@@ -1,0 +1,73 @@
+* { box-sizing: border-box; }
+body { margin: 0; display: block; background: #f7f8fa; color: #14294a; font-family: "Poppins", "Segoe UI", system-ui, sans-serif; }
+#root { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; text-align: left; display: block; }
+.app { width: 100%; padding: 1px 0 40px; }
+
+/* CARDS */
+.todo-container, .habit-container { width: 92%; margin: 36px auto; padding: 30px; background: #fff; border-radius: 20px; border-top: 6px solid #0f3d73; box-shadow: 0 10px 30px rgba(20, 41, 74, 0.1); }
+.todo-container { max-width: 700px; }
+.habit-container { max-width: 1100px; }
+.todo-container h1, .habit-container h1 { margin: 0 0 4px; text-align: center; font-size: 30px; color: #0f3d73; }
+.subtitle, .habit-subtitle { margin: 0 0 24px; text-align: center; color: #7a879d; }
+
+/* SUMMARY */
+.task-summary { display: flex; gap: 12px; margin-bottom: 22px; }
+.summary-card { flex: 1; padding: 14px 6px; text-align: center; background: #eef3f9; border: 1px solid #dbe3ee; border-radius: 14px; }
+.summary-card h2 { margin: 0; font-size: 28px; color: #0f3d73; }
+.summary-card p { margin: 2px 0 0; font-size: 13px; color: #4a5a75; }
+
+/* FORMS */
+.task-form, .habit-form { display: flex; gap: 10px; margin-bottom: 18px; }
+.task-form input, .habit-form input { flex: 1; min-width: 0; padding: 13px 16px; font: inherit; color: #14294a; background: #eef1f6; border: 2px solid transparent; border-radius: 12px; outline: none; }
+.task-form input:focus, .habit-form input:focus { background: #fff; border-color: #0f3d73; }
+.task-form button, .habit-form button { padding: 12px 22px; font: inherit; font-weight: 600; color: #fff; background: #0f3d73; border: 0; border-radius: 12px; cursor: pointer; }
+.task-form button:hover, .habit-form button:hover { background: #1b528f; }
+
+/* FILTERS */
+.filter-buttons { display: flex; gap: 6px; margin-bottom: 16px; padding: 5px; background: #eef1f6; border-radius: 12px; }
+.filter-buttons button { flex: 1; padding: 9px; font: inherit; color: #4a5a75; background: transparent; border: 0; border-radius: 9px; cursor: pointer; }
+.filter-buttons button.active { color: #fff; background: #0f3d73; }
+
+/* TASKS */
+.todo-container ul { margin: 0; padding: 0; list-style: none; }
+.task-item { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 13px 15px; border: 1px solid #dbe3ee; border-left: 5px solid #0f3d73; border-radius: 12px; }
+.task-item:has(.completed) { background: #f4f6f9; border-left-color: #7699c4; }
+.task-item input[type="checkbox"] { width: 19px; height: 19px; margin: 0; flex: none; accent-color: #0f3d73; cursor: pointer; }
+.task-item span { flex: 1; text-align: left; overflow-wrap: anywhere; }
+.task-item span.completed { text-decoration: line-through; color: #7a879d; }
+.task-actions { display: flex; gap: 7px; }
+.task-actions button, .habit-delete button { padding: 7px 14px; font: inherit; font-size: 13px; border: 0; border-radius: 8px; cursor: pointer; }
+.edit-btn { color: #0f3d73; background: #dde7f3; }
+.delete-btn, .habit-delete button { color: #b4233c; background: #fdebee; }
+.empty-message, .empty-habits { padding: 22px; text-align: center; color: #7a879d; }
+
+/* PROGRESS */
+.habit-progress-card, .monthly-report { margin-bottom: 25px; padding: 20px; background: #eef3f9; border-radius: 14px; }
+.progress-details { display: flex; justify-content: space-between; margin-bottom: 10px; color: #4a5a75; }
+.progress-bar { width: 100%; height: 12px; overflow: hidden; background: #d5dfec; border-radius: 20px; }
+.progress-fill { height: 100%; background: #0f3d73; border-radius: 20px; transition: width 0.3s; }
+
+/* HABIT TABLE */
+.habit-table-container { margin-top: 30px; }
+.habit-table { width: 100%; overflow-x: auto; }
+.habit-row { min-width: 850px; display: grid; grid-template-columns: 1.6fr repeat(7, 0.65fr) 0.7fr 0.8fr; align-items: center; gap: 5px; padding: 14px 5px; text-align: center; border-bottom: 1px solid #dbe3ee; }
+.habit-header { color: #fff; background: #0f3d73; border-radius: 10px; font-weight: 600; }
+.habit-name { padding-left: 10px; text-align: left; overflow-wrap: anywhere; }
+.habit-header .habit-name, .habit-header .habit-day { color: #fff; }
+.habit-day { font-size: 13px; color: #4a5a75; }
+.habit-day input { width: 17px; height: 17px; accent-color: #0f3d73; cursor: pointer; }
+.habit-day input:disabled { opacity: 0.4; cursor: not-allowed; }
+.habit-streak { font-size: 14px; font-weight: 700; }
+
+/* MONTHLY REPORT */
+.monthly-report h2 { color: #0f3d73; }
+.monthly-stats { display: flex; justify-content: space-around; gap: 10px; margin: 20px 0; text-align: center; }
+.monthly-stats h2 { margin-bottom: 5px; }
+.monthly-stats p { font-size: 14px; color: #7a879d; }
+
+@media (max-width: 500px) {
+  .todo-container, .habit-container { padding: 18px; }
+  .task-form, .habit-form { flex-direction: column; }
+  .task-summary { gap: 7px; }
+  .task-item { flex-wrap: wrap; }
+}
